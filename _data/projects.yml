@@ -39,7 +39,8 @@
 
 - title: RainCheck
   status: upcoming
-  summary: Details coming soon.
+  summary: What makes a cloud rain? Linking cloud turbulence to what satellites can see, with the UK and India as test cases.
+  url: project-pages/raincheck.html
   contact: { name: Barbara, email: barbara@asterisk.coop}
 
 - title: ThunderTrace

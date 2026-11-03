@@ -1,0 +1,180 @@
+---
+layout: default
+title: RainCheck
+description: What makes a cloud rain? Linking cloud turbulence to what satellites can see.
+---
+
+<link href="project.css" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link href="raincheck.css" rel="stylesheet">
+
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="container-fluid rc-page" style="--theme:#2f7fd0">
+<div id="raincheck">
+<div class="wrap">
+  <div class="stage" id="stage" aria-hidden="false">
+    <div class="camera" id="camera" role="img" aria-label="Hand-drawn illustration: two satellites look down on a tall cloud; inside it, a simulation cube and a zoomed-in turbulence cube; rain falls on maps of India and the UK.">
+      <img class="layer" data-from="3" src="/assets/imgs/raincheck/cloud.webp" style="left:0;top:867px;width:1221px" alt="">
+      <img class="layer" data-from="3" src="/assets/imgs/raincheck/stratus.webp" style="left:266px;top:1659px;width:1352px" alt="">
+      <img class="layer" data-from="1" src="/assets/imgs/raincheck/products.webp" style="left:139px;top:22px;width:1609px" alt="">
+      <img class="layer" data-from="1" src="/assets/imgs/raincheck/geo-sat.webp" style="left:49px;top:330px;width:860px" alt="">
+      <img class="layer" data-from="1" src="/assets/imgs/raincheck/s2-sat.webp" style="left:584px;top:595px;width:349px" alt="">
+      <img class="layer" data-from="4" src="/assets/imgs/raincheck/les-cube.webp" style="left:360px;top:1316px;width:285px" alt="">
+      <img class="layer" data-from="4" src="/assets/imgs/raincheck/les-inner.webp" style="left:433px;top:1424px;width:108px" alt="">
+      <img class="layer" data-from="4" src="/assets/imgs/raincheck/zoom-a.webp" style="left:504px;top:1495px;width:389px" alt="">
+      <img class="layer" data-from="4" src="/assets/imgs/raincheck/zoom-b.webp" style="left:529px;top:1297px;width:364px" alt="">
+      <img class="layer" data-from="4" src="/assets/imgs/raincheck/dns-cube.webp" style="left:753px;top:1167px;width:492px" alt="">
+      <img class="layer" data-from="5" src="/assets/imgs/raincheck/column.webp" style="left:1250px;top:1138px;width:479px" alt="">
+      <img class="layer" data-from="6" src="/assets/imgs/raincheck/map-india.webp" style="left:226px;top:2033px;width:489px" alt="">
+      <img class="layer" data-from="6" src="/assets/imgs/raincheck/map-uk.webp" style="left:784px;top:2032px;width:561px" alt="">
+
+      <div class="note" data-steps="1" style="left:20px;top:640px">sees often,<br>but blurry</div>
+      <div class="note blue" data-steps="1" style="left:950px;top:990px">sees sharp,<br>but rarely</div>
+      <div class="note" data-steps="1" style="left:1240px;top:150px;font-size:44px">~10 km · ~15 min</div>
+      <div class="note blue" data-steps="2" style="left:960px;top:985px;font-size:46px">colour = how high the cloud top is</div>
+      <div class="note" data-steps="2" style="left:960px;top:228px;font-size:46px">one storm, three moments ↓</div>
+      <div class="note" data-steps="3" style="left:800px;top:1230px">theory: hours<br>to make rain…</div>
+      <div class="note blue" data-steps="3" style="left:800px;top:1390px">real clouds:<br>tens of minutes!</div>
+      <div class="note" data-steps="4" style="left:330px;top:1640px;font-size:46px">a whole cloud, simulated</div>
+      <div class="note purple" data-steps="4" style="left:800px;top:1085px;font-size:46px">a tiny box: every swirl</div>
+      <div class="note purple" data-steps="5" style="left:1190px;top:1690px;font-size:46px">turbulence → bigger drops, sooner</div>
+      <div class="note blue" data-steps="6" style="left:180px;top:1930px;font-size:48px">heavy monsoon rain</div>
+      <div class="note blue" data-steps="6" style="left:1020px;top:1830px;font-size:48px">sea clouds, drizzle</div>
+
+      <button class="hot" id="hot-india" data-region="india" data-steps="6" style="left:470px;top:2240px" aria-label="Show India" aria-pressed="true"></button>
+      <button class="hot" id="hot-uk" data-region="uk" data-steps="6" style="left:1060px;top:2250px" aria-label="Show UK" aria-pressed="false"></button>
+    </div>
+    <div class="jump" id="jump" aria-hidden="true"></div>
+    <nav class="dots" id="dots" aria-label="Jump to a section"></nav>
+    <div class="alt" id="alt" aria-live="polite"><span>altitude</span><b id="altval">all of it</b></div>
+  </div>
+
+  <main class="steps" id="steps">
+    <section class="step" data-step="0" data-focus="0,0,1748,2480" data-alt="all of it">
+      <div class="rc-card">
+        <p class="eyebrow">Asterisk Labs · upcoming</p>
+        <h1 class="title">What makes a cloud rain?</h1>
+        <p class="handline">Let's RainCheck!</p>
+        <p class="lede">Rain is one of the hardest parts of the weather to predict, yet floods, water supplies and harvests depend on it.</p>
+        <p>One reason is surprising: physics can't yet fully explain how a cloud turns into rain. Many things act at once, from the air swirling inside a cloud to the size of its droplets and whether they freeze.</p>
+        <p>RainCheck brings together two worlds: the fluid dynamics of clouds, and what satellites can tell us about them.</p>
+        <p class="hint">Scroll down to fall through a cloud, or click the drawing ↓</p>
+      </div>
+    </section>
+
+    <section class="step" data-step="1" data-focus="0,0,1748,1080" data-alt="35 786 km · 786 km">
+      <div class="rc-card">
+        <p class="eyebrow">1 · Space</p>
+        <h2>Two ways of watching clouds</h2>
+        <p>A geostationary satellite hovers over the same spot and takes a picture every few minutes, so we can watch a cloud grow. But each pixel is kilometres wide.</p>
+        <p>Sentinel-2 flies much lower and sees details down to about 100 metres, but it passes over the same place only every few days.</p>
+        <p>We combine the two: the geostationary images tell us how a cloud evolves, and Sentinel-2 adds the fine detail.</p>
+        <details><summary>For scientists</summary>
+          <p>Geostationary cloud-property retrievals (~km, ~minutes) are augmented with Sentinel-2 retrievals (~100 m, ~days) to obtain time-resolved cloud evolution at Sentinel-2 resolution. Shown: three stages of a convective system over India.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="step" data-step="2" data-focus="900,180,1748,1060" data-alt="786 km">
+      <div class="rc-card">
+        <p class="eyebrow">2 · Cloud top</p>
+        <h2>What can we read from above?</h2>
+        <p>From a single Sentinel-2 image, the method we built in our Clouds Decoded project works out what a cloud is made of: how high it reaches, how thick it is, whether it is ice or water, and how big its droplets are.</p>
+        <p>Here, one storm grows from a few small clouds into a tall tower.</p>
+        <details><summary>For scientists</summary>
+          <p>Retrieved at ~100 m: cloud-top height, cloud optical thickness, liquid and ice effective radius, and cloud phase. Developed within the ARIA-funded Clouds Decoded seed. Bottom row: cloud-top height, 0–16 km.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="step" data-step="3" data-focus="0,850,1320,2070" data-alt="inside the cloud">
+      <div class="rc-card">
+        <p class="eyebrow">3 · Inside the cloud</p>
+        <h2>Why should rain take hours?</h2>
+        <p>Cloud droplets start tiny and grow by soaking up water vapour. Once they are big enough, they bump into each other, merge and fall as rain.</p>
+        <p>In between there is a gap where neither process works well. According to classical theory, crossing it should take hours.</p>
+        <svg class="bneck" viewBox="0 0 460 120" role="img" aria-label="Droplet size from 1 to 100 micrometres: growth by vapour works up to about 15 micrometres, collisions work above about 40, and the gap in between is the bottleneck.">
+          <defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#8f3fd1" stroke-width="2" opacity=".5"/></pattern></defs>
+          <line x1="20" y1="70" x2="440" y2="70" stroke="#000" stroke-width="1.5"/>
+          <rect x="20" y="52" width="165" height="18" fill="#e8f1fb"/>
+          <rect x="185" y="52" width="88" height="18" fill="url(#hatch)"/>
+          <rect x="273" y="52" width="167" height="18" fill="#cfe2f6"/>
+          <circle cx="40" cy="38" r="3" fill="#2f7fd0"/><circle cx="110" cy="38" r="5" fill="#2f7fd0"/><circle cx="175" cy="38" r="7" fill="#2f7fd0"/>
+          <circle cx="230" cy="36" r="8" fill="none" stroke="#8f3fd1" stroke-width="2" stroke-dasharray="3 3"/>
+          <circle cx="330" cy="34" r="11" fill="#2f7fd0"/><circle cx="405" cy="32" r="14" fill="#2f7fd0"/>
+          <text x="20" y="90">1 µm</text><text x="172" y="90">15</text><text x="262" y="90">40</text><text x="410" y="90">100 µm</text>
+          <text class="h" x="22" y="114">vapour growth</text><text class="h" x="192" y="114" style="fill:#8f3fd1">stuck!</text><text class="h" x="300" y="114">collisions → rain</text>
+        </svg>
+        <p class="big">Yet real clouds start raining within tens of minutes.</p>
+        <details><summary>For scientists</summary>
+          <p>The condensation–coalescence bottleneck: condensational growth is efficient only up to radii of ~10–15 µm, collision–coalescence only above ~40 µm. Current microphysical parametrisations represent the conversion of cloud water to rain empirically and do not explicitly account for in-cloud turbulence.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="step" data-step="4" data-focus="320,1060,1290,1720" data-alt="inside the cloud">
+      <div class="rc-card">
+        <p class="eyebrow">4 · Zooming in</p>
+        <h2>Is turbulence the missing ingredient?</h2>
+        <p>The air inside a cloud never stops swirling. These swirls can gather droplets into clusters and fling them into each other, helping them across the gap much faster.</p>
+        <p>Forecast and climate models don't include this. To study it, we simulate a whole cloud, then zoom into a tiny box where every swirl is calculated. This is the work of Prof. Rama Govindarajan's group, experts in how droplets and turbulence interact.</p>
+        <details><summary>For scientists</summary>
+          <p>Small-scale turbulence, through droplet clustering, inertial effects and the coupling between phase change and small-scale vorticity, is the leading candidate mechanism for accelerating rain onset. Approach: large-eddy simulation of the cloud, with direct numerical simulation of sub-volumes, and machine learning to make the small-scale physics computable at scale.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="step" data-step="5" data-focus="1170,1080,1748,1780" data-alt="cloud base → top">
+      <div class="rc-card">
+        <p class="eyebrow">5 · Connecting the two</p>
+        <h2>Can we see turbulence from space?</h2>
+        <p>The plot shows how droplet size changes from the bottom to the top of a cloud. The blue line is classical theory. The purple band adds turbulence: droplets grow bigger, sooner.</p>
+        <p>Droplet size near the cloud top is something Sentinel-2 can measure. If turbulence leaves a fingerprint there, satellites can read it.</p>
+        <details><summary>For scientists</summary>
+          <p>A 1D column model of droplet effective radius with height, comparing classical and turbulence-enhanced growth, constrained by the simulations and compared with retrieved cloud-top effective radius. First go/no-go question: is a turbulence signature recoverable from satellite data?</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="step" data-step="6" data-focus="140,1800,1520,2450" data-alt="ground · 0 m">
+      <div class="rc-card">
+        <p class="eyebrow">6 · Ground</p>
+        <h2>Does it work in different climates?</h2>
+        <p>We test our ideas in two places where rain behaves very differently. Click a map, or choose:</p>
+        <div class="tabs" role="group" aria-label="Choose a region">
+          <button type="button" data-region="india" aria-pressed="true">India</button>
+          <button type="button" data-region="uk" aria-pressed="false">UK</button>
+        </div>
+        <div class="region" id="region-india">
+          <h3>India: monsoon storms</h3>
+          <p>Tall storm clouds whose tops freeze into ice, bringing heavy bursts of rain.</p>
+        </div>
+        <div class="region" id="region-uk" hidden>
+          <h3>UK: low clouds from the sea</h3>
+          <p>Shallower clouds that often stay liquid, raining as showers and drizzle.</p>
+        </div>
+        <p style="margin-top:14px">Weather radar and rain gauges on the ground tell us how much rain actually fell, so we can check every prediction.</p>
+        <details><summary>For scientists</summary>
+          <p>Two contrasting regimes: ice-phase convective precipitation over India and warm-rain processes in maritime cloud over the UK. Satellite-based predictions are validated against ground-based radar and gauge networks.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="step" data-step="7" data-focus="0,0,1748,2480" data-alt="all of it">
+      <div class="rc-card">
+        <p class="eyebrow">The goal</p>
+        <h2>Which clouds will rain, how much, and why?</h2>
+        <p>Our aim is a link between what a cloud looks like from space and the rain it brings, built on how droplets and air really move.</p>
+        <p>Because it rests on physics and not only on past data, it should keep working in conditions it hasn't seen before, including a changing climate.</p>
+        <p>In this first phase we test whether adding the physics predicts rain better than approaches without it.</p>
+        <div class="partners"><span><strong>Asterisk Labs</strong> · satellite cloud retrieval</span><span><strong>Prof. Rama Govindarajan's group</strong> · fluid dynamics of clouds</span></div>
+      </div>
+    </section>
+  </main>
+</div>
+</div>
+</div>
+
+<script src="raincheck.js"></script>
