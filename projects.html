@@ -17,6 +17,7 @@ title: Projects at Asterisk
     .proj-preview { height: 150px; display: flex; align-items: center; justify-content: center; padding: 28px; background: #fff; border-bottom: 1px solid #eee; }
     .proj-preview img { max-width: 84%; max-height: 74px; width: auto; height: auto; display: block; }
     .proj-body { padding: 20px 24px 22px; }
+    .proj-title { margin: 0 0 8px; font-size: 18px; font-weight: 700; color: #000; line-height: 1.25; }
     .proj-badge { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; margin-bottom: 12px; }
     .proj-badge-ongoing  { background: #c4ffc2; color: #16511a; }
     .proj-badge-upcoming { background: #f7cc09; color: #5a4600; }
@@ -36,11 +37,15 @@ title: Projects at Asterisk
         <h2 class="proj-section">{{ labels[i] }}</h2>
         <div class="projects-grid">
             {% for p in group %}
-            {% if p.image %}{% assign img = p.image %}{% else %}{% assign img = "/assets/imgs/mark-construction.svg" %}{% endif %}
             {% if p.url %}{% assign link = p.url %}{% else %}{% capture link %}project-pages/under-construction.html?p={{ p.title | slugify }}{% endcapture %}{% endif %}
             <a class="proj-card" href="{{ link }}">
-                <div class="proj-preview"><img src="{{ img }}" alt="{{ p.title }}"/></div>
+                <div class="proj-preview">
+                    {% if p.image %}<img loading="lazy" decoding="async" src="{{ p.image }}" alt="{{ p.title }}"/>
+                    {% elsif p.emoji %}{% include emoji-logo.html emoji=p.emoji label=p.title %}
+                    {% else %}<img loading="lazy" decoding="async" src="/assets/imgs/mark-construction.svg" alt="{{ p.title }}"/>{% endif %}
+                </div>
                 <div class="proj-body">
+                    <h3 class="proj-title">{{ p.title }}</h3>
                     <span class="proj-badge proj-badge-{{ p.status }}">{{ p.status }}</span>
                     <p class="proj-desc">{{ p.summary }}</p>
                 </div>

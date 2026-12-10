@@ -18,21 +18,20 @@
 # You can create any custom variable you would like, and they will be accessible
 # in the templates via {{ site.myvariable }}.
 
-title: Your awesome title
-email: your-email@example.com
+title: Asterisk Labs
+email: hello@asterisk.coop
 description: >- # this means to ignore newlines until "baseurl:"
-  Write an awesome description for your new site here. You can edit this
-  line in _config.yml. It will appear in your document head meta (for
-  Google search results) and in your feed.xml site description.
+  Asterisk Labs builds open-source tools, datasets and models for Earth observation.
 baseurl: "" # the subpath of your site, e.g. /blog
-url: "" # the base hostname & protocol for your site, e.g. http://example.com
-twitter_username: jekyllrb
-github_username:  jekyll
+url: "https://asterisk.coop" # base hostname & protocol — required for absolute share-image URLs
+twitter_username: asterisk_labs
+github_username:  asterisk-labs
 
 # Build settings
 theme: minima
 plugins:
   - jekyll-feed
+  - jekyll-sitemap
 
 # Exclude from processing.
 # The following items will not be processed, by default.
@@ -47,6 +46,17 @@ plugins:
 exclude:
   - dist/
   - archive/   # retired page snapshots kept for reference, not published
+  - .claude/   # Claude Code skills / config, not web content
+  - CLAUDE.md  # repo instructions for Claude, not web content
+  - README.md  # repo front page, not web content
+  - CONTRIBUTING.md  # contributor front door, not web content
+  - docs/      # contributor docs (style checklist etc.), not web content
+  - project-pages/README.md   # contributor guide, not a web page
+  - tools-pages/README.md     # contributor guide, not a web page
+  - scripts/   # build/automation scripts (notion-sync etc.), not web content
+  - package.json       # Node deps for notion-sync, not web content
+  - package-lock.json
+  - node_modules/
 #   - .sass-cache/
 #   - .jekyll-cache/
 #   - gemfiles/

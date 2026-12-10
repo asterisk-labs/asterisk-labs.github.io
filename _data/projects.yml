@@ -27,15 +27,18 @@
 
 - title: IRIS
   status: ongoing
-  summary: Details coming soon.
+  image: /assets/imgs/iris-wordmark.svg
+  summary: A web tool for labelling satellite imagery pixel by pixel, built at ESA's Φ-lab in 2019 and now being extended with ESA for embeddings-first annotation workflows.
+  url: project-pages/project-iris.html
   contact: { name: Ali, email: ali@asterisk.coop}
-  # image omitted -> under-construction mark; url omitted -> under-construction page
 
 # ── Upcoming ─────────────────────────────────────────────────────────────────
-- title: Clouds from Above and Below
+- title: Understanding Clouds from Above and Below
   status: upcoming
-  summary: Details coming soon.
+  summary: Asterisk Labs and The Clouds Appreciation Society are working together to understand clouds from above and below
   contact: { name: Jacqueline, email: jacqueline@asterisk.coop}
+  url: project-pages/UCAB.html
+  emoji: 🤳                     # temporary logo until a real UCAB-logo image exists
 
 - title: Rain Check
   status: ongoing
