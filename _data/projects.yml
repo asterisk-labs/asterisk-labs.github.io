@@ -37,9 +37,10 @@
   summary: Details coming soon.
   contact: { name: Jacqueline, email: jacqueline@asterisk.coop}
 
-- title: RainCheck
-  status: upcoming
-  summary: What makes a cloud rain? Linking cloud turbulence to what satellites can see, with the UK and India as test cases.
+- title: Rain Check
+  status: ongoing
+  image: /assets/imgs/raincheck-wordmark.svg
+  summary: What makes a cloud rain? Using Clouds Decoded products to understand cloud dynamics.
   url: project-pages/raincheck.html
   contact: { name: Barbara, email: barbara@asterisk.coop}
 

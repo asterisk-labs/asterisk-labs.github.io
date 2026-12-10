@@ -1,10 +1,10 @@
-/* RainCheck project page. All rules are scoped to #raincheck so the shared layout is untouched. */
+/* Rain Check project page. All rules are scoped to #raincheck so the shared layout is untouched. */
 #raincheck{
   --paper:#ffffff;
   --ink:#000000;
   --muted:#58636e;
   --line:#dde3e7;
-  --theme:#2f7fd0; /* RainCheck theme colour */
+  --theme:#2f7fd0; /* Rain Check theme colour */
   --rain:var(--theme);
   --brand:#492ae8; /* Asterisk link purple */
   --turb:#8f3fd1;
@@ -13,30 +13,69 @@
   --f-body:"League Spartan",sans-serif;
   --f-hand:"Caveat","Bradley Hand","Segoe Print","Comic Neue",cursive,sans-serif;
   color-scheme:light;
-  /* layout: one sticky drawing (camera pans top→bottom like falling through a cloud) beside scrolling note cards */
+  /* layout: one full-width sticky drawing (camera pans top→bottom like falling through a cloud);
+     each section's text card floats over its top-right corner and stays pinned while the section is active */
 }
 #raincheck{color:var(--ink);font-family:var(--f-body);font-size:19px;line-height:1.6;text-align:left}
 #raincheck a{color:var(--brand)}
-.wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 40px;max-width:1400px;margin:0 auto;padding:0 24px}
-.stage{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden}
-.camera{position:absolute;left:0;top:0;width:1748px;height:2480px;transform-origin:0 0;transition:transform 1.1s cubic-bezier(.45,.05,.2,1)}
-.layer{position:absolute;display:block;transition:opacity .8s ease}
-#raincheck.js .layer{opacity:0}
-#raincheck.js .layer.on{opacity:1}
+.wrap{max-width:1400px;margin:0 auto}
+.stage{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;z-index:1}
+.camera{position:absolute;left:0;top:0;width:1748px;height:3160px;transform-origin:0 0;transition:transform 1.1s cubic-bezier(.45,.05,.2,1)}
+.layer{position:absolute;display:block}
 .note{position:absolute;font-family:var(--f-hand);font-weight:500;color:var(--ink);font-size:52px;line-height:1.05;white-space:nowrap;opacity:0;transition:opacity .6s ease .5s;pointer-events:none}
 .note.on{opacity:1}
 .note.blue{color:var(--rain)}
 .note.purple{color:var(--turb)}
+.note .far{font-size:.8em;opacity:.75}
+.note{text-shadow:0 0 8px #fff,0 0 3px #fff}
+/* in section 2 the cloud is out of view: show only the start of the viewing cones, fading out */
+@property --fade{syntax:'<percentage>';inherits:false;initial-value:100%}
+.sat.cones{--fade:100%;-webkit-mask-image:linear-gradient(#000 var(--fade),transparent calc(var(--fade) + 28%));mask-image:linear-gradient(#000 var(--fade),transparent calc(var(--fade) + 28%));transition:transform 1.1s cubic-bezier(.45,.05,.2,1),--fade .9s}
+.camera[data-step="2"] .cones{--fade:40%}
+/* section 2 is about Sentinel-2: the geostationary satellite and its cone step aside (they would sit on the growing images) */
+.camera [data-pin="no"]{transition:transform 1.1s cubic-bezier(.45,.05,.2,1),opacity .5s,--fade .9s}
+.camera[data-step="2"] [data-pin="no"]{opacity:0}
+/* the few words on the drawing use the site font */
+.sat-label,.plot-label,.dlabel,.cbar-label{position:absolute;font-family:var(--f-display);font-weight:600;line-height:1;color:var(--ink);white-space:nowrap;pointer-events:none;text-shadow:0 0 8px #fff,0 0 3px #fff}
+.sat-label{font-size:40px}
+.plot-label{font-size:30px;font-weight:500;color:#3a3f45}
+.plot-label.b{color:var(--rain)}.plot-label.p{color:var(--turb)}
+.dlabel{font-size:36px}
+.dlabel.center,.cbar-label{text-align:center}
+.cbar-label{font-size:30px}
 .note svg{display:block;overflow:visible}
-.hot{position:absolute;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;border:5px dashed var(--rain);background:rgba(47,127,208,.08);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .5s ease,background .2s;font:inherit}
-.hot.on{opacity:1;pointer-events:auto}
-.hot[aria-pressed="true"]{background:rgba(47,127,208,.25);border-style:solid}
-.hot:focus-visible{outline:6px solid var(--ink);outline-offset:6px}
-.alt{position:absolute;left:12px;bottom:16px;background:rgba(255,255,255,.92);padding:8px 12px;border-radius:10px;display:flex;flex-direction:column;gap:6px;font-family:var(--f-display);font-size:13px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;pointer-events:none}
-.alt b{font-weight:600;color:var(--ink);font-size:15px;font-variant-numeric:tabular-nums;letter-spacing:.04em}
-.steps{padding:12vh 0 30vh}
-.step{min-height:92vh;display:flex;align-items:center}
-.rc-card{max-width:34em;padding:28px 0;transition:opacity .4s}
+.steps{position:relative;z-index:2;margin-top:-100vh;margin-top:-100dvh;padding-bottom:45vh;pointer-events:none}
+/* on wide screens a section is only a scroll distance (its text shows in the stage), so keep it short */
+.step{min-height:25vh}
+.step:first-child{min-height:50vh}
+.rc-card{width:var(--w,460px);max-width:calc(100% - 92px);padding:20px 24px 8px;background:#fff;border-radius:14px;box-shadow:0 6px 28px rgba(0,0,0,.08);font-size:17px;transition:opacity .4s}
+/* wide screens: cards sit inside the stage (moved there by the script); only the active one shows, in its data-pos corner */
+.cards{position:absolute;inset:0;pointer-events:none;z-index:3}
+.cards .rc-card{position:absolute;top:20px;right:52px;max-height:calc(100% - 40px);overflow:auto;opacity:0}
+.cards .rc-card.active{opacity:1;pointer-events:auto}
+#raincheck .cards .rc-card p{max-width:none}
+/* Text boxes in the three brand colours (data-c); accents follow the box so they stay readable */
+.cards .rc-card[data-c="green"]{--rgb:196 255 194;background:#c4ffc2;--theme:#492ae8;--rain:#492ae8;--muted:#34443a}
+.cards .rc-card[data-c="yellow"]{--rgb:247 204 9;background:#f7cc09;--theme:#492ae8;--rain:#492ae8;--muted:#4a3f0e}
+.cards .rc-card[data-c="blue"]{--rgb:73 42 232;background:#492ae8;color:#fff;--theme:#c4ffc2;--rain:#c4ffc2;--muted:rgba(255,255,255,.8);--ink:#fff;--brand:#c4ffc2}
+#raincheck .cards .rc-card[data-c="yellow"] p.sci{color:rgba(0,0,0,.72)}
+.cards .rc-card[data-c] .tabs button{opacity:1;background:rgba(255,255,255,.55);color:#000}
+.cards .rc-card[data-c] .tabs button[aria-pressed="true"]{background:var(--theme);color:#fff}
+.cards .rc-card[data-c="blue"] .tabs button[aria-pressed="true"]{color:#000}
+.cards .rc-card[data-pos^="b"]{top:auto;bottom:20px}
+.cards .rc-card[data-pos$="l"]{right:auto;left:20px}
+/* short screens: a more compact card leaves more room for the drawing */
+@media (max-height:820px) and (min-width:901px){
+  .cards .rc-card{top:14px;padding:14px 20px 4px;font-size:15px;line-height:1.5}
+  #raincheck .cards .rc-card h2{font-size:22px;margin-bottom:10px}
+  #raincheck .cards .rc-card p{margin-bottom:10px}
+  #raincheck .cards .rc-card p.sci{font-size:13px;margin-top:10px}
+  .cards .tabs{margin:2px 0 8px;gap:6px}
+  .cards .tabs button{padding:6px 12px;font-size:.78rem;min-width:0}
+}
+#raincheck .rc-card h1{font-size:40px}
+#raincheck .rc-card h2{font-size:26px}
+#raincheck .rc-card .lede{font-size:19px}
 #raincheck.js .step:not(.active) .rc-card{opacity:.35}
 .eyebrow{font-family:var(--f-display);text-transform:uppercase;letter-spacing:.14em;font-size:13px;color:var(--muted);margin:0 0 14px}
 #raincheck h1,#raincheck h2{font-family:var(--f-display);font-weight:600;line-height:1.12;text-wrap:balance;margin:0 0 16px}
@@ -46,13 +85,7 @@
 #raincheck p{margin:0 0 14px;max-width:62ch}
 .lede{font-size:21px}
 .big{font-family:var(--f-hand);font-size:30px;color:var(--rain);line-height:1.2;margin:18px 0}
-#raincheck details{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
-#raincheck summary{cursor:pointer;font-family:var(--f-display);font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);list-style:none;display:flex;align-items:center;gap:8px}
-#raincheck summary::-webkit-details-marker{display:none}
-#raincheck summary::before{content:"+";font-size:20px;line-height:1;color:var(--rain);width:14px}
-#raincheck details[open] summary::before{content:"–"}
-#raincheck summary:focus-visible{outline:2px solid var(--rain);outline-offset:4px}
-#raincheck details p{font-size:16px;color:var(--muted);margin-top:10px}
+#raincheck p.sci{font-size:15px;font-weight:300;line-height:1.5;color:var(--muted);margin-top:18px}
 .bneck{width:100%;max-width:460px;margin:8px 0 4px}
 .bneck text{font-family:var(--f-body);font-size:13px;fill:var(--muted)}
 .bneck .h{font-family:var(--f-hand);font-size:20px;fill:var(--ink)}
@@ -63,17 +96,21 @@
 .tabs button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .region{border-left:3px solid var(--rain);padding:4px 0 4px 16px}
 #raincheck .region h3{font-family:var(--f-hand);font-size:30px;font-weight:700;margin:0 0 6px;color:var(--rain)}
+.region+.region{margin-top:12px}
+.regions{display:flex;gap:20px}
+.regions .region{flex:1}
+#raincheck .regions .region+.region{margin-top:0}
+@media (max-width:900px){.regions{display:block}#raincheck .regions .region+.region{margin-top:12px}}
 .partners{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:16px;color:var(--muted);margin-top:18px}
 .partners strong{color:var(--ink);font-weight:600}
 .hint{font-family:var(--f-hand);font-size:24px;color:var(--muted)}
 @media (max-width:900px){
   #raincheck{font-size:17px}
-  .wrap{display:block;padding:0}
   .stage{height:54vh;height:54dvh;background:#fff;z-index:2;border-bottom:1px solid var(--line)}
-  .alt{display:none}
-  .steps{padding:4vh 20px 40vh}
-  .step{min-height:70vh;align-items:flex-start}
-  #raincheck h1{font-size:36px}#raincheck h2{font-size:25px}
+  .steps{margin-top:0;padding:4vh 20px 40vh;pointer-events:auto}
+  .step{min-height:70vh}
+  .rc-card{width:auto;max-width:none;padding:28px 0;background:none;box-shadow:none}
+  #raincheck .rc-card h1{font-size:36px}#raincheck .rc-card h2{font-size:25px}
 }
 .jump{position:absolute;pointer-events:none;background:#000;color:#fff;font-family:var(--f-display);font-size:14px;padding:6px 12px;border-radius:999px;white-space:nowrap;opacity:0;transform:translate(14px,14px);transition:opacity .15s;z-index:3}
 .jump.on{opacity:1}
@@ -84,12 +121,71 @@
 .dots button:focus-visible{outline:2px solid #000;outline-offset:2px}
 @media (max-width:900px){.dots{flex-direction:row;top:auto;bottom:8px;right:50%;transform:translateX(50%)}.jump{display:none}}
 .title{margin-bottom:6px}
+/* opening view (wide screens): "Rain Check" on one line along the top, past the first image; raincheck.js places it */
+.rc-title{position:absolute;inset:0;z-index:3;margin:0;font-family:var(--f-display);font-weight:700;line-height:1;letter-spacing:-.01em;color:var(--ink);opacity:0;pointer-events:none;transition:opacity .5s}
+.rc-title span{position:absolute;white-space:nowrap}
+.rc-title.on{opacity:1}
+/* phones: the title is the first card's heading instead (the big title is hidden there) */
+.card-title{display:none;font-family:var(--f-display);font-weight:700;font-size:64px;line-height:1;letter-spacing:-.01em;margin:0 0 10px}
+@media (max-width:900px){.card-title{display:block;font-size:48px}}
+@media (max-width:900px){.rc-title{display:none}}
+@media (min-width:901px){#raincheck .cards .rc-card h1.title{white-space:nowrap;font-size:clamp(28px,2.5vw,36px)}}
 .handline{font-family:var(--f-hand);font-weight:700;font-size:54px;line-height:1.1;color:var(--theme);margin:0 0 22px;transform:rotate(-2deg);transform-origin:left center}
-#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .wrap{position:relative;z-index:1}
 @media (max-width:900px){.handline{font-size:42px}}
+/* satellite products: Sentinel-2 tiles sit inside the squares of the geostationary panels; a chosen retrieval replaces them in step 2 */
+.pop{position:absolute;display:block;opacity:0;transition:opacity .6s ease}
+.pop.on{opacity:1}
+.tile{transition:opacity .6s ease,transform 1.1s cubic-bezier(.45,.05,.2,1)}
+#raincheck .camera [data-ret]:not(.sel){opacity:0}
+.ret-tabs{flex-wrap:wrap}
+#raincheck .ret-tabs button{padding:7px 13px;min-width:0;font-size:.82rem}
+/* geostationary panels: framed, laid out diagonally; in step 2 the context around each square is cropped tighter (--c),
+   panels 2 and 3 (.mo2, .mo3, with their tiles) move up into a shallow staircase that leaves the top-right corner
+   free for the text card; the satellites (.sat) are held at their section 1 place on screen by the script */
+.geo{--c:0px;position:absolute;overflow:hidden;outline:6px solid var(--ink);background:#222;left:calc(var(--x) + var(--c));top:calc(var(--y) + var(--c));width:calc(var(--w) - 2*var(--c));height:calc(var(--h) - 2*var(--c));transition:opacity .8s ease,left 1.1s cubic-bezier(.45,.05,.2,1),top 1.1s cubic-bezier(.45,.05,.2,1),width 1.1s cubic-bezier(.45,.05,.2,1),height 1.1s cubic-bezier(.45,.05,.2,1),transform 1.1s cubic-bezier(.45,.05,.2,1)}
+.geo img{position:absolute;display:block;max-width:none;width:var(--w);left:calc(-1*var(--c));top:calc(-1*var(--c));transition:left 1.1s cubic-bezier(.45,.05,.2,1),top 1.1s cubic-bezier(.45,.05,.2,1)}
+.camera[data-step="2"] .geo{--c:149px}
+/* zoomed: the chosen panel sits above its neighbours (its tiles and square above its image) */
+.camera .geo.front{z-index:5}.camera .tile.front{z-index:6}.camera .inset.front{z-index:7}
+.camera[data-step="2"] .mo2{transform:translate(10px,-300px)}
+.camera[data-step="2"] .mo3{transform:translate(20px,-540px)}
+.sat{transform-origin:0 0;transition:transform 1.1s cubic-bezier(.45,.05,.2,1)}
+.scalebar{transition:opacity .6s ease}
+#raincheck .camera[data-step="2"] .scalebar{opacity:0}
+#raincheck .camera.no-s2 .tile{opacity:0}
+.scalebar{color:#fff;font:600 20px/1 var(--f-display);white-space:nowrap}
+.scalebar i{display:block;height:5px;background:#fff;margin-bottom:6px}
+.cbar-bar{height:30px;border:2px solid var(--ink);background:linear-gradient(90deg,#271935 0%,#4141a2 6%,#456de4 12%,#4194fc 19%,#27bdea 25%,#18dec4 31%,#32f298 38%,#6aff62 44%,#a2fd3d 50%,#cded35 56%,#edd13b 62%,#feae35 69%,#fd8223 75%,#ec510f 81%,#d23105 88%,#ac1800 94%,#6a0d0f 100%)}
+.cbar-ticks{position:relative;height:34px;font:500 24px/1 var(--f-display);color:var(--ink)}
+.cbar-ticks span{position:absolute;top:8px;transform:translateX(-50%);white-space:nowrap}
+/* qualitative ends (thin/thick, small/large…) sit inside the bar's width */
+.cbar-ticks span.end{transform:none}.cbar-ticks span.end.r{transform:translateX(-100%)}
+.cbar-note{font:500 20px/1 var(--f-display);color:#3a3f45;text-align:center;margin-top:6px}
+.cbar-note i{display:inline-block;width:18px;height:14px;background:#585e66;margin-right:6px;vertical-align:-1px}
+/* zoom: clicking a square makes the camera frame it; controls float over the drawing */
+.inset{position:absolute;padding:0;border:none;background:transparent;cursor:zoom-in;visibility:hidden;opacity:0;transition:opacity .5s ease,visibility 0s .5s,transform 1.1s cubic-bezier(.45,.05,.2,1)}
+.inset.on{visibility:visible;opacity:1;transition:opacity .5s ease .5s,transform 1.1s cubic-bezier(.45,.05,.2,1)}
+.inset:focus-visible{outline:6px solid #fff;outline-offset:6px}
+#raincheck .camera.no-s2 .inset{outline:3px dashed rgba(255,255,255,.85);outline-offset:-3px}
+.zoom-cta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+#raincheck .zoom-cta .hint{font-size:21px}
+.zoom-btn,.zoomctl button{font-family:var(--f-display);font-weight:700;font-size:.85rem;text-transform:uppercase;padding:7px 14px;border-radius:999px;border:none;background:var(--theme);color:#fff;cursor:pointer;transition:opacity .2s}
+.zoom-btn:hover,.zoomctl button:hover{opacity:.8}
+.zoom-btn:focus-visible,.zoomctl button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.zoomctl{position:absolute;top:12px;left:16px;display:none;align-items:center;gap:6px;padding:6px;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 4px 18px rgba(0,0,0,.18);z-index:4;white-space:nowrap}
+.stage.zoomed .zoomctl{display:flex}
+/* zoomed on a square: the text card steps aside so the image can be centred on the whole stage */
+.stage.zoomed .cards .rc-card.active{opacity:0;pointer-events:none}
+.zoomctl [data-zoom]{font-size:1.2rem;line-height:1;padding:4px 12px}
+.zoomctl .zc-s2[aria-pressed="false"]{opacity:.45}
+.zoomctl .zc-out{background:var(--ink)}
+.zc-label{font-family:var(--f-display);font-weight:500;font-size:15px;line-height:1.05;color:var(--rain);padding:0 4px;white-space:normal;flex:0 1 230px}
+.stage.zoomed{cursor:zoom-out}
+.stage.zoomed .inset{cursor:default}
+@media (max-width:900px){.zc-label{display:none}.zoomctl{top:8px}}
 @media (prefers-reduced-motion:reduce){
-  .camera,.layer,.note,.rc-card,.hot{transition:none}
+  .camera,.note,.rc-card,.tile,.pop,.geo,.geo img,.inset,.inset.on,.sat{transition:none}
 }
 
 /* page-level: this page needs the full width (same approach as /brand/), left-aligned text, transparent container so the background shows */
