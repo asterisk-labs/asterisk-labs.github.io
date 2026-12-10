@@ -107,9 +107,11 @@
 .hint{font-family:var(--f-hand);font-size:24px;color:var(--muted)}
 @media (max-width:900px){
   #raincheck{font-size:17px}
-  .stage{height:54vh;height:54dvh;background:#fff;z-index:2;border-bottom:1px solid var(--line)}
-  .steps{margin-top:0;padding:4vh 20px 40vh;pointer-events:auto;z-index:1}  /* text scrolls under the drawing, not over it */
+  /* svh, not dvh: the height stays put when the address bar slides away, so the page doesn't jump on the first scrolls */
+  .stage{height:54vh;height:54svh;background:#fff;z-index:2;border-bottom:1px solid var(--line)}
+  .steps{margin-top:0;padding:4vh 20px 4vh;pointer-events:auto;z-index:1}  /* text scrolls under the drawing, not over it */
   .step{min-height:70vh}
+  .step:last-child{min-height:0}  /* no empty run-out before the footer */
   .rc-card{width:auto;max-width:none;padding:28px 0;background:none;box-shadow:none}
   #raincheck .rc-card h1{font-size:36px}#raincheck .rc-card h2{font-size:25px}
 }
@@ -151,6 +153,12 @@
 .camera .geo.front{z-index:5}.camera .tile.front{z-index:6}.camera .inset.front{z-index:7}
 .camera[data-step="2"] .mo2{transform:translate(10px,-300px)}
 .camera[data-step="2"] .mo3{transform:translate(20px,-540px)}
+/* phones: a 2x2 grid instead (clouds 1 and 2 on top, cloud 3 bottom left, colour bar bottom right) so the panels fill the narrow screen */
+@media (max-width:900px){
+  .camera[data-step="2"] .mo2{transform:translate(2px,-470px)}
+  .camera[data-step="2"] .mo3{transform:translate(-700px,-567px)}
+  .camera[data-step="2"] .cbar,.camera[data-step="2"] .cbar-label{transform:translate(-8px,-53px)}
+}
 .sat{transform-origin:0 0;transition:transform 1.1s cubic-bezier(.45,.05,.2,1)}
 .scalebar{transition:opacity .6s ease}
 #raincheck .camera[data-step="2"] .scalebar{opacity:0}
@@ -194,3 +202,9 @@
 main.mb-auto{text-align:left}
 .container-fluid.rc-page{background:transparent}
 #raincheck .wrap{padding:0}
+/* wide screens: the drawing runs on past the sides of the stage to the window edges, instead of stopping at a hard
+   edge in the zoomed-in sections (still clipped top and bottom; the page itself never scrolls sideways) */
+@media (min-width:901px){
+  html{overflow-x:clip}
+  .stage{overflow:visible clip}
+}

@@ -98,6 +98,7 @@
     if(k===0&&!mq.matches){var L=openingLayout();return {s:L.s,tx:L.tx,ty:L.ty};}
     var f=rect.split(',').map(Number);
     var card=!mq.matches&&zoomed<0&&cards[k],x0=0,y0=0,aw=w,ah=h,onRight=true,onTop=true;  // zoomed: the card is hidden, use the whole stage
+    if(mq.matches&&zoomed<0)ah=h-30;  // phones: keep the strip with the section dots clear
     if(card){
       var cl=card.offsetLeft,cr=cl+card.offsetWidth;
       onRight=cl+cr>w; onTop=2*card.offsetTop+card.offsetHeight<h;
@@ -123,6 +124,7 @@
     }
     return {s:s,tx:tx,ty:ty};
   }
+  function focusOf(step){return mq.matches&&step.dataset.focusPhone||step.dataset.focus}  // phones may frame a section differently (data-focus-phone)
   function frame(rect,fit){
     view=viewFor(rect,fit,current,zoomed<0);
     cam.style.transform='translate('+view.tx+'px,'+view.ty+'px) scale('+view.s+')';
@@ -156,7 +158,7 @@
     steps.forEach(function(s,k){s.classList.toggle('active',k===i);cards[k].classList.toggle('active',k===i)});
     dotBtns.forEach(function(b,k){if(k===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
     stepped.forEach(function(n){n.classList.toggle('on',n.dataset.steps.split(' ').indexOf(String(i))>-1)});
-    frame(el.dataset.focus,el.dataset.fit);
+    frame(focusOf(el),el.dataset.fit);
     pinSats();
   }
   var ticking=false;
@@ -191,7 +193,7 @@
     e.preventDefault(); stepBy(dir);
   });
   mq.addListener(function(){placeCards();placeTitle();});
-  window.addEventListener('resize',function(){placeTitle();if(zoomed>-1)zoomTo(zoomed);else if(current>-1){frame(steps[current].dataset.focus,steps[current].dataset.fit);pinSats();}});
+  window.addEventListener('resize',function(){placeTitle();if(zoomed>-1)zoomTo(zoomed);else if(current>-1){frame(focusOf(steps[current]),steps[current].dataset.fit);pinSats();}});
   // Zoom on a coloured square: the camera frames it with some geostationary context around the Sentinel-2 tile.
   function setS2(on){cam.classList.toggle('no-s2',!on);zcS2.setAttribute('aria-pressed',String(on))}
   // The zoomed panel (its geostationary image, tiles and square) comes to the front, so the next panel's frame doesn't
@@ -205,7 +207,7 @@
     stage.classList.add('zoomed');
     zc.querySelector('.zc-label').textContent=(zoomed+1)+' of '+boxes.length+' · '+b.dataset.label;
   }
-  function unzoom(){zoomed=-1;bringFront(-1);stage.classList.remove('zoomed');setS2(true);frame(steps[current].dataset.focus,steps[current].dataset.fit)}
+  function unzoom(){zoomed=-1;bringFront(-1);stage.classList.remove('zoomed');setS2(true);frame(focusOf(steps[current]),steps[current].dataset.fit)}
   document.querySelectorAll('[data-moment]').forEach(function(b){b.addEventListener('click',function(){zoomTo(+b.dataset.moment)})});
   zc.querySelectorAll('[data-zoom]').forEach(function(b){b.addEventListener('click',function(){zoomTo(zoomed+ +b.dataset.zoom)})});
   zcS2.addEventListener('click',function(){setS2(zcS2.getAttribute('aria-pressed')!=='true')});
