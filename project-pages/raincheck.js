@@ -163,6 +163,7 @@
   function pickStep(){
     ticking=false;
     var line=window.innerHeight*0.5,best=0;
+    if(mq.matches){var sb=stage.getBoundingClientRect().bottom;line=sb+(window.innerHeight-sb)*0.35;}  // phones: a third into the text area below the drawing
     for(var k=0;k<steps.length;k++){if(steps[k].getBoundingClientRect().top<line)best=k;}
     setStep(best);
   }
