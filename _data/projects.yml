@@ -40,9 +40,11 @@
   url: project-pages/UCAB.html
   emoji: 🤳                     # temporary logo until a real UCAB-logo image exists
 
-- title: RainCheck
-  status: upcoming
-  summary: Details coming soon.
+- title: Rain Check
+  status: ongoing
+  image: /assets/imgs/raincheck-wordmark.svg
+  summary: What makes a cloud rain? Using Clouds Decoded products to understand cloud dynamics.
+  url: project-pages/raincheck.html
   contact: { name: Barbara, email: barbara@asterisk.coop}
 
 - title: ThunderTrace
