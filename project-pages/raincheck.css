@@ -42,6 +42,9 @@
 .plot-label{font-size:30px;font-weight:500;color:#3a3f45}
 .plot-label.b{color:var(--rain)}.plot-label.p{color:var(--turb)}
 .dlabel{font-size:36px}
+/* sections 1 and 2 frame the satellites and images; the simulation labels belong to section 3 and would only peek in, cut, at the bottom edge */
+.camera .dlabel,.camera .plot-label{transition:opacity .5s}
+.camera[data-step="1"] .dlabel,.camera[data-step="1"] .plot-label,.camera[data-step="2"] .dlabel,.camera[data-step="2"] .plot-label{opacity:0}
 .dlabel.center,.cbar-label{text-align:center}
 .cbar-label{font-size:30px}
 .note svg{display:block;overflow:visible}
@@ -64,6 +67,13 @@
 .cards .rc-card[data-c] .tabs button[aria-pressed="true"]{background:var(--theme);color:#fff}
 .cards .rc-card[data-c="blue"] .tabs button[aria-pressed="true"]{color:#000}
 .cards .rc-card[data-pos^="b"]{top:auto;bottom:20px}
+/* closing view: the "Funded by ARIA" logo (black) sits on the white page just below the last card on wide screens;
+   on phones the card's copy is hidden and a second one (.aria-end) follows the scrolling part, clear of the pinned drawing */
+.aria-logo img{display:block;width:100%;height:auto}
+.rc-card .aria-logo,.aria-end{display:none}
+.cards .rc-card.final{overflow:visible}
+.cards .rc-card.final .aria-logo{display:block;position:absolute;right:0;top:calc(100% + 28px);width:220px}
+@media (max-width:900px){.aria-end{display:block;width:200px;margin:8px auto 36px}}
 .cards .rc-card[data-pos$="l"]{right:auto;left:20px}
 /* short screens: a more compact card leaves more room for the drawing */
 @media (max-height:820px) and (min-width:901px){

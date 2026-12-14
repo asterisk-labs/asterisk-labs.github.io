@@ -18,20 +18,34 @@
   function openingLayout(){
     var w=stage.clientWidth,h=stage.clientHeight,p=28,card=cards[0],L;
     var st=stage.parentNode.getBoundingClientRect().top+window.scrollY; if(st>0)h=Math.min(h,window.innerHeight-st);
-    var f=steps[0].dataset.focus.split(',').map(Number),fs=Math.max(48,Math.min(84,w/16)),off=fs+16;
+    var f=steps[0].dataset.focus.split(',').map(Number),fs=Math.max(48,Math.min(84,w/16,h/8)),off=fs+16;
     var s0=Math.min((h-2*p-off)/(f[3]-f[1]),(w-2*p)/(f[2]-f[0]));
+    // the card is 560 wide if it fits beside the drawing; on short screens it first grows wider (up to 820, into the
+    // free space on the right) to get shorter, and only then does the drawing shrink
+    function fit(x,top,limit,grow){
+      var room=w-64-x,cw=Math.min(560,room),max=grow?Math.min(820,room):cw;
+      if(cw<400)return 0;
+      for(;;){card.style.width=cw+'px';if(top+card.offsetHeight<=limit||cw>=max)return cw;cw=Math.min(cw+40,max);}
+    }
     for(var s=s0;s>=s0*0.5;s-=s0*0.03){
       var tx=p-s*f[0],ty=p+off-s*f[1],X=function(x){return tx+s*x},top=p+fs*1.15+36;
       L={s:s,tx:tx,ty:ty,fs:fs,title:[X(890),p],card:[X(1650),top,0]};
-      L.card[2]=Math.min(560,w-64-L.card[0]);
-      if(L.card[2]<400)continue;
-      card.style.width=L.card[2]+'px';
-      if(top+card.offsetHeight>ty+s*1760-12){            // would reach the plot: step right of it
-        L.card[0]=X(1790);L.card[2]=Math.min(560,w-64-L.card[0]);
-        if(L.card[2]<400)continue;
-        card.style.width=L.card[2]+'px';
+      if(!(L.card[2]=fit(L.card[0],top,0,false))||top+card.offsetHeight>ty+s*1760-12){  // would reach the plot: step right of it
+        L.card[0]=X(1790);
+        if(!(L.card[2]=fit(L.card[0],top,h-16,true)))continue;
       }
       if(top+card.offsetHeight<=h-16)break;
+    }
+    // Short screens (the drawing would end up small): the drawing takes the full height on the left, with the title
+    // and card stacked beside it, and the pair is centred on the screen
+    if(L.s<0.16){
+      var pa=16,sa=(h-2*pa)/(f[3]-f[1]),dw=sa*(f[2]-f[0]),th=fs*1.15+20,cw=560;
+      for(;;){card.style.width=cw+'px';if(th+card.offsetHeight<=h-2*pa||cw>=760)break;cw+=40;}
+      var gw=dw+40+cw;
+      if(sa>L.s&&gw<=w-2*pa&&th+card.offsetHeight<=h-2*pa){
+        var x0=(w-gw)/2,cx=x0+dw+40,ct=(h-th-card.offsetHeight)/2;
+        L={s:sa,tx:x0-sa*f[0],ty:pa-sa*f[1],fs:fs,title:[cx,ct],card:[cx,ct+th,cw]};
+      }
     }
     return L;
   }
@@ -99,6 +113,8 @@
     var f=rect.split(',').map(Number);
     var card=!mq.matches&&zoomed<0&&cards[k],x0=0,y0=0,aw=w,ah=h,onRight=true,onTop=true;  // zoomed: the card is hidden, use the whole stage
     if(mq.matches&&zoomed<0)ah=h-30;  // phones: keep the strip with the section dots clear
+    var paired=card&&(k===steps.length-1||k===1&&h<760);  // closing view always, section 1 on short screens
+    if(paired)card.style.left=card.style.right='';  // measure from the card's normal corner; it's moved in next to the drawing below
     if(card){
       var cl=card.offsetLeft,cr=cl+card.offsetWidth;
       onRight=cl+cr>w; onTop=2*card.offsetTop+card.offsetHeight<h;
@@ -122,9 +138,15 @@
       if(fit==='corner')ty=p-s*f[1];
       ty=Math.min(Math.max(ty,minTop-s*b[1]),h-p-s*last);
     }
+    // drawing and card side by side, centred together (instead of the card out in the far corner)
+    if(paired&&onRight){
+      var dw=s*(f[2]-f[0]),x=Math.max(p,(w-dw-24-card.offsetWidth)/2);
+      tx=x-s*f[0]; card.style.right='auto'; card.style.left=(x+dw+24)+'px';
+    }
     return {s:s,tx:tx,ty:ty};
   }
-  function focusOf(step){return mq.matches&&step.dataset.focusPhone||step.dataset.focus}  // phones may frame a section differently (data-focus-phone)
+  // phones (data-focus-phone) and short wide screens (data-focus-short) may frame a section differently
+  function focusOf(step){return mq.matches?step.dataset.focusPhone||step.dataset.focus:stage.clientHeight<760&&step.dataset.focusShort||step.dataset.focus}
   function frame(rect,fit){
     view=viewFor(rect,fit,current,zoomed<0);
     cam.style.transform='translate('+view.tx+'px,'+view.ty+'px) scale('+view.s+')';
@@ -136,7 +158,7 @@
   // first image and left of the second, so in section 2 it sits close to the images and shows larger.
   var sats=[].slice.call(cam.querySelectorAll('.sat'));
   function pinSats(){
-    var on=current===2&&!mq.matches,v1=on&&viewFor(steps[1].dataset.focus,steps[1].dataset.fit,1,true);
+    var on=current===2&&!mq.matches,v1=on&&viewFor(focusOf(steps[1]),steps[1].dataset.fit,1,true);
     sats.forEach(function(el){
       var L=el.offsetLeft,T=el.offsetTop;
       if(!on||el.dataset.pin==='no'){el.style.transform='';return;}
